@@ -1,17 +1,22 @@
-# takes floats (mean, error) in input
-# gives float in output
+def round_sign_figs(val, err):
+    j = 1
+    cifre_err = format(err, 'f')
 
-def round_sign_figs(val,err):
-    j = 0
-    for cifra in str(err):
-        if cifra.isdigit():
-            if cifra == '0':
-                j += 1
-            else:
-                break
-    cifre_val = str(val).replace('.', '')
-    cifre_err = str(err).replace('.', '')
-    new_err = cifre_err[j:]
-    new_val = cifre_val[j:]
-    #print (({new_val} \pm {new_err}))
+    for cifra in cifre_err.split('.')[1]:
+        if cifra == '0':
+            j += 1
+        else:
+            break
+
+
+    cifre_err = format(err, 'f').split('.')
+    cifre_val = format(val, 'f').split('.')
+
+    new_val = cifre_val[0] + '.' + cifre_val[1][:j]
+    new_err = cifre_err[0] + '.' + cifre_err[1][:j]
+
+    print(f'({new_val} ± {new_err})')
     return new_val, new_err
+
+
+round_sign_figs(5.67590, 0.000043)
