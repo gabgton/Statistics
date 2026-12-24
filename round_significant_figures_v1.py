@@ -18,5 +18,3 @@ def round_sign_figs(val, err):
     print(f'({new_val} ± {new_err})')
     return new_val, new_err
 
-
-round_sign_figs(5.67590, 0.000043)
